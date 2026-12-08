@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Melody - Music Player</title>
+  <link rel="stylesheet" href="stile.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">
+        <span>🎵</span> Melody
+      </div>
+      <ul class="nav-links">
+        <li><a href="#library" class="active">Libreria</a></li>
+        <li><a href="#albums">Album</a></li>
+        <li><a href="#search">Cerca</a></li>
+        <li><a href="#settings">Impostazioni</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="library" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Libreria</span>
+          <h2>La tua musica</h2>
+        </div>
+        <div class="content-grid">
+          <div class="profile-card">
+            <div class="profile-image">
+              <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="80" fill="var(--primary-color, #2563eb)"/>
+                <text x="100" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="24" fill="white" dy="0.3em">🎵</text>
+              </svg>
+            </div>
+            <div class="profile-info">
+              <p class="subtitle" style="color: var(--primary-color, #2563eb)">Melody Premium</p>
+              <p class="description">2,487 canzoni · 12,345 minuti</p>
+            </div>
+          </div>
+          <div class="about-text">
+            <h3>Benvenuto su Melody</h3>
+            <p>Tutte le tue canzoni preferite in un'unica applicazione, organizzate per album e artista. Nessuna pubblicità, solo musica.</p>
+            <div class="color-picker">
+              <label>Tema colore</label>
+              <div class="color-options">
+                <div class="color-option selected primary" data-color="primary"></div>
+                <div class="color-option orange" data-color="orange"></div>
+                <div class="color-option purple" data-color="purple"></div>
+                <div class="color-option pink" data-color="pink"></div>
+                <div class="color-option green" data-color="green"></div>
+              </div>
+            </div>
+            <a href="#search" class="btn-primary">Cerca nuova musica</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="albums" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Album</span>
+          <h2>I tuoi album</h2>
+        </div>
+        <div class="album-grid">
+          <div class="album-card">
+            <div class="album-cover">
+              <div class="no-cover">🎵</div>
+            </div>
+            <div class="album-info">
+              <h3>Album Pop</h3>
+              <span class="artist">Various Artists</span>
+              <span class="tracks">45 canzoni · 187 min</span>
+            </div>
+          </div>
+          <div class="album-card">
+            <div class="album-cover">
+              <div class="no-cover">🎸</div>
+            </div>
+            <div class="album-info">
+              <h3>Rock Classico</h3>
+              <span class="artist">Various Artists</span>
+              <span class="tracks">32 canzoni · 112 min</span>
+            </div>
+          </div>
+          <div class="album-card">
+            <div class="album-cover">
+              <div class="no-cover">🎹</div>
+            </div>
+            <div class="album-info">
+              <h3>Jazz & Blues</h3>
+              <span class="artist">Various Artists</span>
+              <span class="tracks">28 canzoni · 94 min</span>
+            </div>
+          </div>
+          <div class="album-card">
+            <div class="album-cover">
+              <div class="no-cover">🌟</div>
+            </div>
+            <div class="album-info">
+              <h3>Novità</h3>
+              <span class="artist">Various Artists</span>
+              <span class="tracks">15 canzoni · 45 min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="search" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Cerca</span>
+          <h2>Trova musica</h2>
+        </div>
+        <div class="contact-form-section">
+          <h3>Cerca canzoni o artisti</h3>
+          <form class="contact-form">
+            <div class="form-group">
+              <label for="query">Cerca</label>
+              <input type="text" id="query" name="query" placeholder="Titolo, artista o album..." required>
+            </div>
+            <button type="submit" class="btn-primary full-width">Cerca</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings" class="section settings-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Impostazioni</span>
+          <h2>Personalizza Melody</h2>
+        </div>
+        <div class="settings-section">
+          <div class="color-settings">
+            <h3>Scegli il tuo tema</h3>
+            <p>Il colore si applica a tutta l'interfaccia e all'icona dell'app</p>
+            <div class="color-preview primary" id="themePreview">Primary</div>
+            <div class="color-options-grid">
+              <div class="color-option-small selected primary" data-color="primary"></div>
+              <div class="color-option-small orange" data-color="orange"></div>
+              <div class="color-option-small purple" data-color="purple"></div>
+              <div class="color-option-small pink" data-color="pink"></div>
+              <div class="color-option-small green" data-color="green"></div>
+            </div>
+          </div>
+          <div class="color-settings">
+            <h3>Condividi l'app</h3>
+            <p>Invita i tuoi amici a usare Melody</p>
+            <button class="btn-primary share-btn" style="width: 100%; margin-top: 16px;">Condividi Melody</button>
+          </div>
+          <div class="color-settings">
+            <h3>Informazioni</h3>
+            <p style="text-align: center; color: #64748b; font-size: 0.875rem;">
+              Melody v1.0<br>
+              App musicale gratuita e senza pubblicità<br>
+              <a href="https://github.com" style="color: var(--primary-blue);" target="_blank">Progetto open source</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">
+        <span>🎵</span> Melody
+      </div>
+      <p class="footer-text">Versione 1.0 · Tutte le canzoni sono disponibili per l'ascolto offline</p>
+      <div class="footer-links">
+        <a href="#library">Libreria</a>
+        <a href="#albums">Album</a>
+        <a href="#search">Cerca</a>
+        <a href="#settings">Impostazioni</a>
+      </div>
+      <p class="footer-small">© 2026 Melody · Riservata</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
